@@ -1,0 +1,12 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Model and environment files
+house_price_model.joblib
+.env
+
+# IDE files
+.vscode/

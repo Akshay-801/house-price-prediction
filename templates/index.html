@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>House Price Prediction</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 2rem; background: #f7f7f7; }
+      h1 { margin-bottom: 0.5rem; }
+      .card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+      .field { margin-bottom: 1rem; }
+      label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+      input, select { width: 100%; padding: 0.65rem; border: 1px solid #d1d5db; border-radius: 8px; }
+      button { padding: 0.9rem 1.2rem; border: none; background: #2563eb; color: white; border-radius: 10px; cursor: pointer; font-size: 1rem; }
+      button:hover { background: #1d4ed8; }
+      .message { margin-bottom: 1rem; padding: 0.95rem 1rem; border-radius: 8px; }
+      .success { background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; }
+      .error { background: #fef3f2; color: #991b1b; border: 1px solid #fecaca; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>House Price Prediction</h1>
+      <p>Enter house details below and click Predict to estimate the price.</p>
+
+      {% if prediction %}
+      <div class="message success">
+        <strong>Predicted price:</strong> {{ prediction }}
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="message error">{{ error }}</div>
+      {% endif %}
+
+      <form method="post">
+        <div class="field">
+          <label for="area">Area (sq ft)</label>
+          <input id="area" name="area" type="number" min="0" required />
+        </div>
+
+        <div class="field">
+          <label for="bedrooms">Bedrooms</label>
+          <input id="bedrooms" name="bedrooms" type="number" min="0" required />
+        </div>
+
+        <div class="field">
+          <label for="bathrooms">Bathrooms</label>
+          <input id="bathrooms" name="bathrooms" type="number" min="0" required />
+        </div>
+
+        <div class="field">
+          <label for="stories">Stories</label>
+          <input id="stories" name="stories" type="number" min="0" required />
+        </div>
+
+        <div class="field">
+          <label for="parking">Parking spots</label>
+          <input id="parking" name="parking" type="number" min="0" required />
+        </div>
+
+        <div class="field">
+          <label for="mainroad">Main road access</label>
+          <select id="mainroad" name="mainroad">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="guestroom">Guestroom</label>
+          <select id="guestroom" name="guestroom">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="basement">Basement</label>
+          <select id="basement" name="basement">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="hotwaterheating">Hot water heating</label>
+          <select id="hotwaterheating" name="hotwaterheating">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="airconditioning">Air conditioning</label>
+          <select id="airconditioning" name="airconditioning">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="prefarea">Preferred area</label>
+          <select id="prefarea" name="prefarea">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="furnishingstatus">Furnishing status</label>
+          <select id="furnishingstatus" name="furnishingstatus">
+            <option value="furnished">Furnished</option>
+            <option value="semi-furnished">Semi-furnished</option>
+            <option value="unfurnished">Unfurnished</option>
+          </select>
+        </div>
+
+        <button type="submit">Predict</button>
+      </form>
+    </div>
+  </body>
+</html>
