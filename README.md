@@ -75,6 +75,10 @@ Then open `http://127.0.0.1:5000` in your browser.
 
 The web app loads the saved model, accepts house inputs, and displays the predicted price.
 
+## Output
+
+<img width="1917" height="1198" alt="Screenshot 2026-06-05 215855" src="https://github.com/user-attachments/assets/dacde5d9-59d6-4a64-ac12-97b689345f43" />
+
 ## Notes
 
 - The model uses `RandomForestRegressor` with a preprocessing pipeline for numeric and categorical features.
